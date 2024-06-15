@@ -1,0 +1,66 @@
+# Block Decomposition Method complexity with Linear Bounded Automata
+
+**(WIP)**
+
+## Description
+
+This project is an extension of [pybdm](https://github.com/sztal/pybdm) that allows calculating BDM complexity of binary strings using Linear Bounded Automata instead of Turing Machines. For theory reference, see **INSERT LINK**.
+
+This Python programming package can be used for computer scientists, researchers on computer theory, information theory, that are interested in studying/calculating approximations of kolmogorov complexity. Research from other areas such as neuroscience, psychology and economy might also benefit from this package, considering the theoretical connection that can be explored, as seen in [references](https://github.com/sztal/pybdm/wiki#foundations-of-complexity-and-applications-to-systems-science-and-dynamical-systems).
+
+In the original project, that relies on Turing Machines, 1D and 2D binary arrays are supported, as well as 1D arrays with 4, 5, 6 and 9 discrete symbols. This Linear Bounded Automata extension only supports 1D binary arrays.
+
+Along with the BDM implementation, is provided the `C++` program developed for enumeration of Linear Bounded Automata and computation of distribution of generated strings (see theory **INSERT LINK**). This can be used as base code for extending the method for higher number of states, or for different models.
+
+## Project Vision
+
+### Neuroscience
+Nivaldo is a neuroscience engineer looking to apply computer theory concept of algorithmic complexity to analyze neuronal response data of mices. He generates binary strings that codify time periods where neurons fire, and then use BDM with TM and LBA to have an estimation of the size of the underlying neural program, comparing both of the models results and connecting them with biological theories.
+
+## Manual
+
+### Installation
+
+### Usages
+
+Complete base usage is covered in the original (forked from) project and can be seen [here](https://pybdm-docs.readthedocs.io/en/latest/usage.html)
+
+However, we cover the base usage with Turing Machines, for 1D sequences:
+```Python
+import numpy as np
+from pybdm import BDM
+
+# Create a dataset (must be of integer type)
+X = np.ones((100,), dtype=int)
+
+# Initialize BDM object
+# ndim argument specifies dimensionality of BDM
+bdm = BDM(ndim=1)
+
+# Compute BDM
+bdm.bdm(X)
+
+# BDM objects may also compute standard Shannon entropy in base 2
+bdm.ent(X)
+```
+
+For LBA complexity, BDM object instantiation requires the parameter `model='LBA'` (that defaults to `TM`):
+```Python
+import numpy as np
+from pybdm import BDM
+
+# Create a dataset (must be of integer type)
+X = np.ones((100,), dtype=int)
+
+# Initialize BDM object
+# ndim argument specifies dimensionality of BDM
+bdm = BDM(ndim=1, model='LBA')
+
+# Compute BDM
+bdm.bdm(X)
+
+# BDM objects may also compute standard Shannon entropy in base 2
+bdm.ent(X)
+```
+
+Note that we only provide implementation for 1D binary sequences. LBA dataset for 2D LBA models and with more symbols are future work.
