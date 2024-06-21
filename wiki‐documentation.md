@@ -47,7 +47,7 @@ bdm.ent(X)
 For LBA complexity, BDM object instantiation requires the parameter `model='LBA'` (that defaults to `TM`):
 ```Python
 import numpy as np
-from pybdm import BDM
+from pybdm_lba import BDM
 
 # Create a dataset (must be of integer type)
 X = np.ones((100,), dtype=int)
