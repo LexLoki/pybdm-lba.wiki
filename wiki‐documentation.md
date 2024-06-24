@@ -17,6 +17,9 @@ Along with the BDM implementation, is provided the `C++` program developed for e
 ### Neuroscience
 Nivaldo is a neuroscience engineer looking to apply computer theory concept of algorithmic complexity to analyze neuronal response data of mices. He generates binary strings that codify time periods where neurons fire, and then use BDM with TM and LBA to have an estimation of the size of the underlying neural program, comparing both of the models results and connecting them with biological theories.
 
+### Computer Theory research
+
+
 ## Manual
 
 ### Installation
@@ -47,7 +50,7 @@ bdm.ent(X)
 For LBA complexity, BDM object instantiation requires the parameter `model='LBA'` (that defaults to `TM`):
 ```Python
 import numpy as np
-from pybdm_lba import BDM
+from pybdm import BDM
 
 # Create a dataset (must be of integer type)
 X = np.ones((100,), dtype=int)
