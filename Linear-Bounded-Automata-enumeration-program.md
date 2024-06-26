@@ -59,3 +59,63 @@ This sharding can be extend further so we can call two levels depth (so $22^2$ s
 
 ## More technical/conceptual information
 To deeper understand the foundation of the method, refer to [this document](https://mountain-eocursor-eb5.notion.site/Estimating-BDM-with-LBA-5bc261c301a648afab8839cd013c7734?pvs=74)
+
+## Distribution output format
+The partial results text files are in the following format:
+```
+Count:[number of LBAs simulated]
+Halted:[number of LBAs that halted/produced valid results/did not exceed tape size]
+[string1]:[amount of LBAs that produced string1]
+[string2]:[amount of LBAs that produced string2]
+(...)
+==
+[steps1]:[amount of LBAs that halted after 'steps1' steps]
+[steps2]:[amount of LBAs that halted after 'steps2' steps]
+(...)
+```
+
+You can see below an example of one of the partial results file when running all LBAs with 3 states:
+```
+Count:153664
+Halted:110661
+01:55918
+10:91904
+11:94600
+00:52727
+101:5719
+010:2864
+111:6159
+000:3081
+001:3240
+110:6314
+011:3077
+100:6314
+0001:1
+0000:1
+0101:2
+1111:2
+1000:3
+0011:1
+1110:3
+0111:2
+1101:15
+0010:1
+1011:15
+1010:4
+0100:14
+1100:2
+==
+10:18
+9:6
+8:13
+5:1900
+7:68
+6:128
+4:1904
+3:18816
+2:87808
+```
+
+Note that this distribution is not in the final format for the BDM (Block decomposition method).
+
+See [link] for more information on analyzing the distribution and preparing the BDM dataset.
