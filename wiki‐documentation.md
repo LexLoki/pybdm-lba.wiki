@@ -78,3 +78,6 @@ bdm.bdm(X)
 ```
 
 Note that we only provide implementation for 1D binary sequences. LBA dataset for 2D LBA models and with more symbols are future work.
+
+### BDM documentation
+For full technical documentation on BDM, please refer to the original project documentation: https://pybdm-docs.readthedocs.io/en/latest/index.html
