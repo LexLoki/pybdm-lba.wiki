@@ -24,9 +24,10 @@ Once it was compiled, as "LBA_ENUM", for instance, it can be executed with:
 ```
 ./LBA_ENUM
 ```
+Root transitions will be enumerated and paralellized for enumeration. Each parallel call will generate a file with its partial results. The program creates a `dist` directory in the same path where the executable resides, and the partial results files will be within.
 
-Or if you want to run in sharded mode:
+You can also run in sharded mode:
 ```
 ./LBA_ENUM [SHARD_NUMBER]
 ```
-(see link for reference on sharding)
+(for more information on the root transitions and sharding, see LINK)
