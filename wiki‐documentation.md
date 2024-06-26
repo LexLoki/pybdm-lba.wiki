@@ -18,11 +18,28 @@ Along with the BDM implementation, is provided the `C++` program developed for e
 Nivaldo is a neuroscience engineer looking to apply computer theory concept of algorithmic complexity to analyze neuronal response data of mices. He generates binary strings that codify time periods where neurons fire, and then use BDM with TM and LBA to have an estimation of the size of the underlying neural program, comparing both of the models results and connecting them with biological theories.
 
 ### Computer Theory research
-
+Alan is researching algorithm complexity and took a interesting in computing Linear Bounded Automata BDM with more alphabets and states. He verifies the enumeration program and policy, adjust it for its needs, computing more datasets for the project, further extending the package. He carefully studies the results and publish them.
 
 ## Manual
 
 ### Installation
+
+You can use this package locally by cloning this repository:
+```
+git clone https://github.com/LexLoki/pybdm-lba.git
+```
+Adding the project directory to sys.path:
+```Python
+import os
+import sys
+module_path = os.path.abspath(r"PATH_TO_PYBDM_LBA") # or the path to your source code
+sys.path.insert(0, module_path)
+```
+
+Or you can simply use:
+```
+pip install git+https://github.com/LexLoki/pybdm-lba.git
+```
 
 ### Usages
 
@@ -42,9 +59,6 @@ bdm = BDM(ndim=1)
 
 # Compute BDM
 bdm.bdm(X)
-
-# BDM objects may also compute standard Shannon entropy in base 2
-bdm.ent(X)
 ```
 
 For LBA complexity, BDM object instantiation requires the parameter `model='LBA'` (that defaults to `TM`):
@@ -61,9 +75,6 @@ bdm = BDM(ndim=1, model='LBA')
 
 # Compute BDM
 bdm.bdm(X)
-
-# BDM objects may also compute standard Shannon entropy in base 2
-bdm.ent(X)
 ```
 
 Note that we only provide implementation for 1D binary sequences. LBA dataset for 2D LBA models and with more symbols are future work.
