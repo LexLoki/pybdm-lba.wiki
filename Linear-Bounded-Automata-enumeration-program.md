@@ -24,7 +24,7 @@ Once it was compiled, as "LBA_ENUM", for instance, it can be executed with:
 ```
 ./LBA_ENUM
 ```
-Root transitions will be enumerated and paralellized for enumeration. Each parallel call will generate a file with its partial results. The program creates a `dist` directory in the same path where the executable resides, and the partial results files will be within.
+Root transitions will be enumerated and paralellized across CPU cores. Each parallel call will generate a file with its partial results. The program creates a `dist` directory in the same path where the executable resides, and the partial results files will be within.
 
 You can also run in sharded mode, simply by providing an integer argument:
 ```
@@ -38,7 +38,7 @@ We recursively go through each of these pairs and enumerate their possible trans
 
 If we have $n$ states and $2$ symbols, each pair will have $B(n)$ choices:
 $$B(n) = 4n+2$$
-This also means $B(n)$ is the branching factor of the enumeration tree.
+This also means $B(n)$ is the branching factor of the enumeration tree (See [ref](https://github.com/LexLoki/pybdm-lba/wiki/Linear-Bounded-Automata-enumeration-program/_edit#more-technicalconceptual-information))
 
 ### Parallelization
 We list the possible transitions for (n, 1), and send each of them to a CPU core, where it does the recursion starting from (n, 0) down to (0, 0).
@@ -47,11 +47,15 @@ Each of these initial transition calls will output a file with the information o
 ### Sharding
 Sharding here means "breaking the whole enumeration in shards: sub-enumeration".
 
-Instead of parallelizing over all $B(n)$ possible initial transitions, we go a further depth: select one of these transitions, and paralellize over all $B(n)$ possible second transitions. Naturally the program require as argument the index of the shard, that should be in $[0,B(n)-1]$, these allow for smaller subtasks that we can run separately and even distribute among different computers.
+Instead of parallelizing over all $B(n)$ possible initial transitions, we go a further depth: select one of these transitions, and paralellize over all $B(n)$ possible second transitions. Naturally the program require as argument the index of the shard, that should be in $[0,B(n)-1]$. 
 
-For instance, with $5$ states the whole computation would take days. Since $B(5) = 22$, we have 22 shards, and can compute each of them separately, in a different program call, and they would take a few hours ($\frac{1}{22}$ of the time).
+This allow for smaller subtasks that we can run separately and even distribute among different computers.
+
+For instance, consider that the $5$ states the whole computation would take days. Since $B(5) = 22$, we have 22 shards, and can compute each of them separately, in a different program call, and they would take a few hours ($\frac{1}{22}$ of the time).
 
 Each shard outputs a collection of files (one for each transition), they will be in directory `dist/shard[i]/`
 
+This sharding can be extend further so we can call two levels depth (so $22^2$ shards and then each one would take $\frac{1}{22^2}$ of the time). This would require some adjustments and can be relevant when attempting to compute more states.
+
 ## More technical/conceptual information
-To deeper understand the foundation of the method, refer to: https://mountain-eocursor-eb5.notion.site/Estimating-BDM-with-LBA-5bc261c301a648afab8839cd013c7734?pvs=74
+To deeper understand the foundation of the method, refer to [this document](https://mountain-eocursor-eb5.notion.site/Estimating-BDM-with-LBA-5bc261c301a648afab8839cd013c7734?pvs=74)
