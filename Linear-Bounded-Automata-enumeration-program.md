@@ -1,6 +1,6 @@
 The enumeration program was written in `C++` to provide a better performance for the intensive task of enumerating and simulating the automata.
 
-It is located in the repository [lba_test_call.cpp](https://github.com/LexLoki/pybdm-lba/blob/master/lba_generation/lba_test_call.cpp)
+It is located in the repository: [lba_test_call.cpp](https://github.com/LexLoki/pybdm-lba/blob/master/lba_generation/lba_test_call.cpp)
 
 ## Dependencies
 Uses `libtbb` and `C++17` `for_each` for parallelization.
@@ -16,23 +16,25 @@ g++ -O3 -std=c++17 -o [EXECUTABLE_FILE] [PATH_TO_CPP] -ltbb
 ```
 
 ## Usage
-The program contains a series of define directives that need to be changed in case one want to simulate different quantity of states or tape size. The reason for this is that we optimized the simulation procedure using BITSET, a data structure "close to an array of bits" that requires its size to be known at compilation time. So, if you desire to change the number of states, or tape size, you will need to adjust the directives in the source file, and recompile it. These directives are:
+The program contains a series of define directives that need to be changed in case one want to simulate different quantity of states or tape size. The reason for this is that we optimized the simulation procedure by restricting to binary alphabet and using BITSET, a data structure "close to an array of bits" that requires its size to be known at compilation time. So, if you desire to change the number of states, or tape size, you will need to adjust the directives in the source file, and recompile it. These directives are:
  - N_STATES: number of states for LBA
  - OUTPUT_CAP: maximum tape size to consider (this means only strings with up to this size will be produced)
  - STATE_BITS: amount of bits required to codify N_STATES (should BE ceiling of log base 2 of N_STATES)
  - POS_BITS: amount of bits required to codify OUTPUT_CAP (should BE ceiling of log base 2 of OUTPUT_CAP)
 
-Once it was compiled, as "LBA_ENUM", for instance, it can be executed with:
+_Allowing more alphabets would require further changes in the source code itself, since it was optimized specifically for binary alphabets_
+
+Once it is compiled, as "LBA_ENUM", for instance, it can be executed with no parameters:
 ```
 ./LBA_ENUM
 ```
-Root transitions will be enumerated and paralellized across CPU cores. Each parallel call will generate a file with its partial results. The program creates a `dist` directory in the same path where the executable resides, and the partial results files will be within.
+In this case, root transitions will be enumerated and paralellized across CPU cores. Each parallel call will generate a file with its partial results. The program creates a `dist` directory in the same path where the executable resides, and the partial results files will be within.
 
-You can also run in sharded mode, simply by providing an integer argument:
+It can also be executed in sharded mode, simply by providing an integer argument:
 ```
 ./LBA_ENUM [SHARD_NUMBER]
 ```
-For more information on the root transitions and sharding, see the sections below
+For more information on the root transitions and sharding, see the sections below.
 
 ## On enumeration, parallelization, and sharding
 Each pair of (state, symbol) will output a transition (state, symbol, direction), (where direction is direction to move tape head).
@@ -40,7 +42,7 @@ We recursively go through each of these pairs and enumerate their possible trans
 
 If we have $n$ states and $2$ symbols, each pair will have $B(n)$ choices:
 $$B(n) = 4n+2$$
-This also means $B(n)$ is the branching factor of the enumeration tree (See [ref](https://github.com/LexLoki/pybdm-lba/wiki/Linear-Bounded-Automata-enumeration-program/_edit#more-technicalconceptual-information))
+This also means $B(n)$ is the branching factor of the enumeration tree (See [our thought process discussion document](https://github.com/LexLoki/pybdm-lba/wiki/Linear-Bounded-Automata-enumeration-program/_edit#more-technicalconceptual-information) for more information)
 
 ### Parallelization
 We list the possible transitions for (n, 1), and send each of them to a CPU core, where it does the recursion starting from (n, 0) down to (0, 0).
