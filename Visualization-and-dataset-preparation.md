@@ -18,3 +18,5 @@ As an example, an ocurrence of `1011` should represent:
  - One ocurrence of `0100` (inverted)
  - One ocurrence of `1101` (reflected)
  - One ocurrence of `0010` (inverted AND reflected)
+
+This procedure is done in the mentioned notebook file.
