@@ -10,7 +10,7 @@ This Python programming package can be used for computer scientists, researchers
 
 In the original project, that relies on Turing Machines, 1D and 2D binary arrays are supported, as well as 1D arrays with 4, 5, 6 and 9 discrete symbols. This extension keeps all these features working, while providing a Linear Bounded Automata mode that supports only 1D binary arrays - for now.
 
-Along with the BDM implementation, is provided the [`C++` program developed for enumeration of Linear Bounded Automata and computation of distribution of generated strings](https://github.com/LexLoki/pybdm-lba/wiki/Linear-Bounded-Automata-enumeration-program). This can be used as base code for extending the method for higher number of states, or for different models.
+Along with the BDM implementation, is provided the [`C++` program developed for enumeration of Linear Bounded Automata and computation of distribution of generated strings](https://github.com/LexLoki/pybdm-lba/wiki/Linear-Bounded-Automata-enumeration-program). This can be used as base code for extending and experimenting the method for higher number of states, more alphabets, or for different models.
 
 [Visualization, comparison with Turing Machine BDM, and adjustment of generated distribution to the format used in the BDM package](https://github.com/LexLoki/pybdm-lba/wiki/Visualization-and-dataset-preparation) are also available.
 
