@@ -1,7 +1,9 @@
-The enumeration program was written in `C++`.
+The enumeration program was written in `C++` to provide a better performance for the intensive task of enumerating and simulating the automata.
+
+It is located in the repository [lba_test_call.cpp](https://github.com/LexLoki/pybdm-lba/blob/master/lba_generation/lba_test_call.cpp)
 
 ## Dependencies
-It uses `libtbb` and `C++17` `for_each` for parallelization.
+Uses `libtbb` and `C++17` `for_each` for parallelization.
 
 To install libtbb:
 ```
@@ -14,7 +16,7 @@ g++ -O3 -std=c++17 -o [EXECUTABLE_FILE] [PATH_TO_CPP] -ltbb
 ```
 
 ## Usage
-The program contains a series of define directives. The reason is that we optimized the simulation procedured using BITSET, that require to have its size known at compilation time. So if you desire to change the number of states, or tape size, you will need to adjust in the source file, and recompile it. These directives are:
+The program contains a series of define directives that need to be changed in case one want to simulate different quantity of states or tape size. The reason for this is that we optimized the simulation procedure using BITSET, a data structure "close to an array of bits" that requires its size to be known at compilation time. So, if you desire to change the number of states, or tape size, you will need to adjust the directives in the source file, and recompile it. These directives are:
  - N_STATES: number of states for LBA
  - OUTPUT_CAP: maximum tape size to consider (this means only strings with up to this size will be produced)
  - STATE_BITS: amount of bits required to codify N_STATES (should BE ceiling of log base 2 of N_STATES)
@@ -118,4 +120,4 @@ Halted:110661
 
 Note that this distribution is not in the final format for the BDM (Block decomposition method).
 
-See [link] for more information on analyzing the distribution and preparing the BDM dataset.
+See [here](https://github.com/LexLoki/pybdm-lba/wiki/Visualization-and-dataset-preparation) for more information on analyzing the distribution and preparing the BDM dataset.
