@@ -5,6 +5,8 @@ We also provide a [bdm.ipynb](https://github.com/LexLoki/pybdm-lba/blob/master/l
 4. Compare both models complexities distributions and plot visualizations
 5. Serialize LBA distribution data in the format required for the [Block Decomposition Method](https://github.com/LexLoki/pybdm-lba/wiki/Documentation%E2%80%90Wiki#block-decomposition-method-complexity-with-linear-bounded-automata)
 
+`Python` was used for both ease to work with visualization and integration with `pybdm` itself.
+
 ## Dependency/usage
 The notebook requires many packages, that are listed in the beginning. Also requires the `ctm_data` folder from `pybdm` to be located (copied) to the directory where the notebook resides. This folder contains the dataset used by `pybdm` and is where we load the turing machine model from and where we write the linear bounded automata one.
 
