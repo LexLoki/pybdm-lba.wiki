@@ -1,4 +1,4 @@
-We also provide a [bdm.ipynb](https://github.com/LexLoki/pybdm-lba/blob/master/lba_generation/bdm.ipynb) jupyter notebook that:
+We also provide a [bdm.ipynb](https://github.com/LexLoki/pybdm-lba/blob/master/lba_generation/bdm.ipynb) `Python` jupyter notebook that:
 1. Read data outputed by [LBA enumeration program](https://github.com/LexLoki/pybdm-lba/wiki/Linear-Bounded-Automata-enumeration-program)
 2. Compute symmetries of generated strings
 3. Read data from original BDM binary 1 dimension Turing Machine model
