@@ -1,16 +1,18 @@
 # Block Decomposition Method complexity with Linear Bounded Automata
 
-**(WIP)**
-
 ## Description
 
-This project is an extension of [pybdm](https://github.com/sztal/pybdm) that allows calculating BDM complexity of binary strings using Linear Bounded Automata instead of Turing Machines. For theory reference, see **INSERT LINK**.
+This project is an extension of [pybdm](https://github.com/sztal/pybdm) that allows calculating BDM (Block Decmposition Method) complexity of binary strings using Linear Bounded Automata instead of Turing Machines.
 
-This Python programming package can be used for computer scientists, researchers on computer theory, information theory, that are interested in studying/calculating approximations of kolmogorov complexity. Research from other areas such as neuroscience, psychology and economy might also benefit from this package, considering the theoretical connection that can be explored, as seen in [references](https://github.com/sztal/pybdm/wiki#foundations-of-complexity-and-applications-to-systems-science-and-dynamical-systems).
+BDM and the necessary parts of the algorithmic information theory it is based on are described in [this paper](https://www.mdpi.com/1099-4300/20/8/605).
 
-In the original project, that relies on Turing Machines, 1D and 2D binary arrays are supported, as well as 1D arrays with 4, 5, 6 and 9 discrete symbols. This Linear Bounded Automata extension only supports 1D binary arrays.
+This Python programming package can be used for computer scientists, researchers on computer theory, information theory, that are interested in studying/calculating approximations of kolmogorov complexity. Research from other areas such as neuroscience, psychology and economy might also benefit from this package, considering the theoretical connection that can be explored, as seen in [references listed on the original BDM project](https://github.com/sztal/pybdm/wiki#foundations-of-complexity-and-applications-to-systems-science-and-dynamical-systems).
 
-Along with the BDM implementation, is provided the `C++` program developed for enumeration of Linear Bounded Automata and computation of distribution of generated strings (see theory **INSERT LINK**). This can be used as base code for extending the method for higher number of states, or for different models.
+In the original project, that relies on Turing Machines, 1D and 2D binary arrays are supported, as well as 1D arrays with 4, 5, 6 and 9 discrete symbols. This extension keeps all these features working, while providing a Linear Bounded Automata mode that supports only 1D binary arrays - for now.
+
+Along with the BDM implementation, is provided the [`C++` program developed for enumeration of Linear Bounded Automata and computation of distribution of generated strings](https://github.com/LexLoki/pybdm-lba/wiki/Linear-Bounded-Automata-enumeration-program). This can be used as base code for extending the method for higher number of states, or for different models.
+
+[Visualization, comparison with Turing Machine BDM, and adjustment of generated distribution to the format used in the BDM package](https://github.com/LexLoki/pybdm-lba/wiki/Visualization-and-dataset-preparation) are also available.
 
 ## Project Vision
 
@@ -79,5 +81,8 @@ bdm.bdm(X)
 
 Note that we only provide implementation for 1D binary sequences. LBA dataset for 2D LBA models and with more symbols are potential future work to explore.
 
-### BDM documentation
-For full technical documentation on BDM, please refer to the original project documentation: https://pybdm-docs.readthedocs.io/en/latest/index.html
+## Furhter documentation
+ - For full technical documentation on BDM, please refer to the original project documentation: https://pybdm-docs.readthedocs.io/en/latest/index.html
+ - For documentation on Linear Bounded Automata generation: https://github.com/LexLoki/pybdm-lba/wiki/Linear-Bounded-Automata-enumeration-program
+ - For documentation on analysis/visualization and dataset preparation: https://github.com/LexLoki/pybdm-lba/wiki/Visualization-and-dataset-preparation
+ - For technical discussion and thought process from the foundations of BDM to the details of the implementation of the enumeration tool, we wrote this article: https://mountain-eocursor-eb5.notion.site/Estimating-BDM-with-LBA-5bc261c301a648afab8839cd013c7734
