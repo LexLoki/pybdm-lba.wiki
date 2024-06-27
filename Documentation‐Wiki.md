@@ -16,11 +16,18 @@ Along with the BDM implementation, is provided the [`C++` program developed for 
 
 ## Project Vision
 
-### Neuroscience
-Nivaldo is a neuroscience engineer looking to apply computer theory concept of algorithmic complexity to analyze neuronal response data of mices. He generates binary strings that codify time periods where neurons fire, and then use BDM with TM and LBA to have an estimation of the size of the underlying neural program, comparing both of the models results and connecting them with biological theories.
+### Positice Scenario: Neuroscience
+Nivaldo is a neuroscience engineer looking to apply computer theory concept of algorithmic complexity to analyze neuronal response data of mices. He generates binary strings that codify time periods where neurons fire, and then use BDM with TM and LBA to have an estimation of the size of the underlying neural program, comparing both of the models results and connecting them with biological theories, feeling satistied with this new venue of research he can explore.
 
-### Computer Theory research
-Alan is researching algorithm complexity and took a interesting in computing Linear Bounded Automata BDM with more alphabets and states. He verifies the enumeration program and policy, adjust it for its needs, computing more datasets for the project, further extending the package. He carefully studies the results and publish them.
+### Positive Scenario: Computer Theory research
+Alan is researching algorithm complexity and took a interesting in computing Linear Bounded Automata BDM with more alphabets and states. He verifies the enumeration program and policy, adjust it for its needs, computing more datasets for the project, further extending the package. He carefully studies the results with the help of the provided notebook, makes theoretical considerations, discussions, and happily publish them.
+
+### Negative Scenario: LBA enumeration tool on Windows
+Harry wants to use the LBA enumeration tool. Unfortunately it cannot compile/run the program due to difficulties with the Windows environment he uses. He messages the maintainer of the project that responds acknowleding the trouble with the setup of the `ltbb` dependency in this Operating System, and recommends Harry to use a linux distribution through WSL (Windows Subsystem for Linux). Not happy, he looks for other tools before considering this.
+
+### Negative Scenario: Using 2D complexity
+Foster is interested in analyzing image complexity, and likes the idea of using `pybdm-lba`. He attempts running the Block Decomposition Method using LBA (Linear Bounded Automata) model and 2 dimensions and gets an error informing there is no such model available. Frustrated, he reviews the documentation and realizes 2 dimensional complexity is not implemented/supported with LBA, and resorts to using the TM (Turing Machine) model. He was able to study complexity of images that way, although not with the model he wanted.
+
 
 ## Manual
 
