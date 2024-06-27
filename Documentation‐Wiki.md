@@ -81,7 +81,7 @@ bdm.bdm(X)
 
 Note that we only provide implementation for 1D binary sequences. LBA dataset for 2D LBA models and with more symbols are potential future work to explore.
 
-## Furhter documentation
+## Further documentation
  - For full technical documentation on BDM, please refer to the original project documentation: https://pybdm-docs.readthedocs.io/en/latest/index.html
  - For documentation on Linear Bounded Automata generation: https://github.com/LexLoki/pybdm-lba/wiki/Linear-Bounded-Automata-enumeration-program
  - For documentation on analysis/visualization and dataset preparation: https://github.com/LexLoki/pybdm-lba/wiki/Visualization-and-dataset-preparation
