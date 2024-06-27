@@ -16,7 +16,7 @@ Along with the BDM implementation, is provided the [`C++` program developed for 
 
 ## Project Vision
 
-### Positice Scenario: Neuroscience
+### Positive Scenario: Neuroscience
 Nivaldo is a neuroscience engineer looking to apply computer theory concept of algorithmic complexity to analyze neuronal response data of mices. He generates binary strings that codify time periods where neurons fire, and then use BDM with TM and LBA to have an estimation of the size of the underlying neural program, comparing both of the models results and connecting them with biological theories, feeling satistied with this new venue of research he can explore.
 
 ### Positive Scenario: Computer Theory research
@@ -91,7 +91,7 @@ Note that we only provide implementation for 1D binary sequences. LBA dataset fo
 ## Technical documentation
 For full technical documentation on BDM, please refer to the original project documentation: https://pybdm-docs.readthedocs.io/en/latest/index.html
 
-The original BDM project implemented a series of unit tests (using `pytest`) that are avaible at [tests directory](https://github.com/LexLoki/pybdm-lba/tree/master/tests). We have added one extra test to account for our modification of the original project: `test_bdm_lba_d1`, in [test_bdm.py](https://github.com/LexLoki/pybdm-lba/blob/master/tests/test_bdm.py), that verifies the correctess of complexity results when running BDM using binary one-dimensional Linear Bounded Automata.
+The original BDM project implemented a series of unit tests, using [pytest](https://docs.pytest.org/en/7.1.x/how-to/usage.html), that are avaible at [tests directory](https://github.com/LexLoki/pybdm-lba/tree/master/tests). We have added one extra test to account for our modification of the original project: `test_bdm_lba_d1`, in [test_bdm.py](https://github.com/LexLoki/pybdm-lba/blob/master/tests/test_bdm.py), that verifies the correctess of complexity results when running BDM using binary one-dimensional Linear Bounded Automata.
 
 
 ## Further documentation
