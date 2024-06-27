@@ -81,6 +81,12 @@ bdm.bdm(X)
 
 Note that we only provide implementation for 1D binary sequences. LBA dataset for 2D LBA models and with more symbols are potential future work to explore.
 
+## Technical documentation
+For full technical documentation on BDM, please refer to the original project documentation: https://pybdm-docs.readthedocs.io/en/latest/index.html
+
+The original BDM project implemented a series of unit tests (using `pytest`) that are avaible at [tests directory](https://github.com/LexLoki/pybdm-lba/tree/master/tests). We have added one extra test to account for our modification of the original project: `test_bdm_lba_d1`, in [test_bdm.py](https://github.com/LexLoki/pybdm-lba/blob/master/tests/test_bdm.py), that verifies the correctess of complexity results when running BDM using binary one-dimensional Linear Bounded Automata.
+
+
 ## Further documentation
  - For full technical documentation on BDM, please refer to the original project documentation: https://pybdm-docs.readthedocs.io/en/latest/index.html
  - For documentation on Linear Bounded Automata generation: https://github.com/LexLoki/pybdm-lba/wiki/Linear-Bounded-Automata-enumeration-program
